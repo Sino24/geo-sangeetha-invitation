@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { photos } from '../photos'
 
@@ -261,13 +260,11 @@ export default function Gallery() {
             <button
               key={src}
               className={`slide${i === index ? ' active' : ''}`}
-              data-img
-              style={{ '--d': `${Math.min(i, 5) * 110}ms` } as CSSProperties}
               onClick={(e) => onSlide(i, e)}
               aria-label={i === index ? `Open photo ${i + 1} of ${total}` : `Go to photo ${i + 1} of ${total}`}
             >
               <span className="mat">
-                <img src={src} alt={`Geo and Sangeetha, photo ${i + 1}`} loading="lazy" draggable={false} />
+                <img src={src} alt={`Geo and Sangeetha, photo ${i + 1}`} loading="eager" decoding="async" draggable={false} />
               </span>
             </button>
           ))}
@@ -277,6 +274,11 @@ export default function Gallery() {
             <button onClick={() => goTo(index - 1)} aria-label="Previous photo">‹</button>
             <span>{index + 1} / {total}</span>
             <button onClick={() => goTo(index + 1)} aria-label="Next photo">›</button>
+          </div>
+        )}
+        {total > 1 && total <= 24 && (
+          <div className="dots" aria-hidden="true">
+            {photos.map((_, i) => <i key={i} className={i === index ? 'on' : ''} />)}
           </div>
         )}
       </div>
