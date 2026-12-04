@@ -8,7 +8,7 @@ export default function Footer({ invite }: { invite: Invite }) {
       <p className="footer-names">Geo &amp; Sangeetha</p>
       <p>With love and gratitude</p>
       <p>{invite.longDate}</p>
-      <a href={invite.otherPath}>{invite.otherLabel}</a>
+
 
       <div className="credit">
         <p className="credit-lead">Want an invitation like this?</p>
