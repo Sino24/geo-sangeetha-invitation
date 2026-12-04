@@ -238,7 +238,7 @@ export default function Gallery() {
   }, [])
 
   return (
-    <section className="section dark gallery" id="photos">
+    <section className="section paper gallery" id="photos">
       <div className="wrap" data-reveal>
         <p className="eyebrow">A few memories</p>
         <h2 className="sec-title">Our <em>moments</em></h2>
@@ -265,6 +265,12 @@ export default function Gallery() {
             >
               <span className="mat">
                 <img src={src} alt={`Geo and Sangeetha, photo ${i + 1}`} loading="eager" decoding="async" draggable={false} />
+              </span>
+              <span className="cap">
+                Geo &amp; Sangeetha
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20.5C5 15.5 3 11.8 3 8.9 3 6.5 4.8 4.8 7 4.8c1.9 0 3.3 1.1 5 3.1 1.7-2 3.1-3.1 5-3.1 2.2 0 4 1.7 4 4.1 0 2.9-2 6.6-9 11.6z" />
+                </svg>
               </span>
             </button>
           ))}
